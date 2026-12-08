@@ -4,3 +4,5 @@
 @media(max-width:700px){.gate-screen,.gate-home,.gate-form-view,.gate-result{min-height:350px}.gate-home{padding:25px 6%}.gate-form-view{padding:14px 6% 25px}.gate-choice{width:46%;font-size:15px}.gate-choice span{font-size:35px}.gate-flags{width:100%;margin-top:20px;padding-top:16px;font-size:20px}.gate-tabs button{padding:8px 18px}.gate-camera{left:5px;width:4px;height:4px}}
 
 .gate-choice svg{width:clamp(42px,5vw,65px);height:clamp(42px,5vw,65px);color:white}
+
+.gate-flags img{display:block;width:clamp(22px,3.8vw,40px);height:auto;aspect-ratio:3/2;box-shadow:0 0 0 1px #00000014}
