@@ -1,15 +1,28 @@
-.about-section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 82% 50%,rgba(135,78,196,.09),transparent 34%)}
-.about-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(36px,8vw,112px)}
-.about-heading h2{margin:13px 0 0;font-size:clamp(40px,5.2vw,66px);font-weight:500;line-height:1.04;letter-spacing:-.065em}
+/* Personal introduction and career overview in the portfolio's existing visual language. */
+.about-section{position:relative;background:radial-gradient(ellipse at 12% 25%,rgba(135,78,196,.07),transparent 42%)}
+.about-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:clamp(40px,7vw,100px)}
+.about-heading h2{margin:13px 0 25px;font-size:clamp(40px,5.2vw,66px);font-weight:500;line-height:1.04;letter-spacing:-.065em}
 .about-heading h2 span{color:var(--violet)}
-.about-copy{position:relative;max-width:560px;padding-left:25px}
-.about-copy::before{content:'';position:absolute;top:.45em;bottom:.45em;left:0;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--violet),rgba(102,232,255,.58))}
-.about-copy p{margin:0;color:var(--muted);font-size:clamp(16px,1.65vw,21px);line-height:1.72;letter-spacing:-.02em}
-
-@media(max-width:700px){
-  .about-section{background:radial-gradient(ellipse at 85% 28%,rgba(135,78,196,.08),transparent 38%)}
-  .about-layout{grid-template-columns:1fr;gap:20px}
-  .about-heading h2{font-size:clamp(39px,10vw,54px)}
-  .about-copy{max-width:500px;padding-left:17px}
-  .about-copy p{font-size:16px;line-height:1.7}
+.about-intro{max-width:34ch;margin:0;color:var(--muted);font-size:17px;line-height:1.8}
+.about-cv-link{display:inline-flex;align-items:center;gap:22px;min-height:44px;margin-top:26px;border-bottom:1px solid var(--line);color:var(--text);font-size:14px;transition:color .2s,border-color .2s}
+.about-cv-link:hover{color:var(--violet);border-color:var(--violet)}
+.about-career{min-width:0}
+.about-career>h3{margin:0 0 32px;font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.career-list{list-style:none;padding:0 0 0 27px;margin:0;border-left:1px solid var(--line)}
+.career-entry{position:relative;padding-bottom:35px}
+.career-entry:last-child{padding-bottom:0}
+.career-entry::before{content:'';position:absolute;left:-32px;top:6px;width:9px;height:9px;background:var(--violet);border:2px solid var(--bg);border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.career-entry .career-date{margin:0 0 9px;font:11px/1.6 var(--font-mono);color:#cbb4ef}
+.career-entry h4{margin:0 0 14px;font-size:clamp(19px,1.8vw,24px);font-weight:500;line-height:1.35;letter-spacing:-.025em}
+.career-entry>p:not(.career-date){margin:0;color:var(--muted);font-size:15px;line-height:1.85;max-width:63ch}
+.career-entry>p+p:not(.career-date){margin-top:12px}
+@media(max-width:800px){
+ .about-layout{grid-template-columns:1fr;gap:45px}
+ .about-intro{max-width:52ch;font-size:16px}
+ .about-heading h2{font-size:clamp(39px,8vw,60px);margin-bottom:22px}
+ .about-cv-link{margin-top:20px}
+ .about-career>h3{margin-bottom:27px}
+ .career-list{padding-left:22px}
+ .career-entry::before{left:-27px}
+ .career-entry{padding-bottom:32px}
 }

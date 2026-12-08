@@ -1,6 +1,7 @@
 const form = document.querySelector('#contact-form');
 if (form) {
   const status = document.querySelector('#contact-status');
+  const challenge = document.querySelector('#contact-challenge');
   const button = form.querySelector('button[type="submit"]');
   let widget;
   let lastSubmission;
@@ -10,12 +11,22 @@ if (form) {
       const config=await response.json();
       if(!response.ok||!config.ready||!config.siteKey)throw new Error('unconfigured');
       window.onContactTurnstileReady=()=>{
-        widget=window.turnstile.render('#contact-challenge',{
-          sitekey:config.siteKey,action:'contact',theme:'dark',size:'flexible',
-          callback:()=>{button.disabled=false;if(!status.dataset.state)status.textContent='';},
-          'expired-callback':()=>{button.disabled=true;},
-          'error-callback':()=>{button.disabled=true;status.textContent='Die Sicherheitsprüfung ist gerade nicht erreichbar. Sie können mir direkt per E-Mail schreiben.';}
-        });
+        let widgetSize;
+        function fitWidget() {
+          const size = challenge.clientWidth < 300 ? 'compact' : 'flexible';
+          if (size === widgetSize) return;
+          if (widget !== undefined) window.turnstile.remove(widget);
+          widgetSize = size;
+          button.disabled = true;
+          widget=window.turnstile.render(challenge,{
+            sitekey:config.siteKey,action:'contact',theme:'dark',size,
+            callback:()=>{button.disabled=false;if(!status.dataset.state)status.textContent='';},
+            'expired-callback':()=>{button.disabled=true;},
+            'error-callback':()=>{button.disabled=true;status.textContent='Die Sicherheitsprüfung ist gerade nicht erreichbar. Sie können mir direkt per E-Mail schreiben.';}
+          });
+        }
+        fitWidget();
+        if ('ResizeObserver' in window) new ResizeObserver(fitWidget).observe(challenge);
       };
       const script=document.createElement('script');
       script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onContactTurnstileReady&render=explicit';

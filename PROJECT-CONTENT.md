@@ -7,10 +7,14 @@ Source: Justin's descriptions in this portfolio chat on 2026-10-08.
 - Mandatory internship: PKPS – System- und Technologieplanung. End date 2026-03-31; start year awaits confirmation.
 - Microsoft Excel pivot analyses based on SAP exports for monthly KPI monitoring and reporting. No Power BI implementation is inferred from this work.
 - Conception and fullstack implementation of a proof of concept with SharePoint backend, HTML-to-DOC interface, hierarchical text modules and hybrid input forms. No production rollout is claimed.
-- Independent development and introduction of a Power Apps gate application, SharePoint data source, seven-language interface, service-provider check-in/out. The user reports continued production use after the internship.
-- Power Automate archives old SharePoint entries on the first of each month and clears the active list. The exact archive selection rule is not known.
+- Independent end-to-end implementation and introduction of a Power Apps gate application, including requirements, tests, SharePoint data source, seven-language interface, service-provider check-in/out, replacing paper forms. The user reports continued production use after the internship.
+- Power Automate archives old SharePoint entries on the first of each month and clears the active list. User clarification: once a month at a scheduled time, the flow filters by date, archives entries older than one month in a SharePoint archive list, and removes those entries from the active list.
 - QR-code prototype with API integration for tracking defective parts. No API vendor, REST protocol, production deployment or measured outcome is inferred.
 - Seven languages support international users; this is not evidence of general accessibility compliance.
+
+Justin confirmed on 2026-10-26 that the app is used productively by service providers on the premises, through an iPad at the gate. Providers check in when arriving and check out before leaving. The check-out search considers only existing check-ins that have not yet checked out, using targeted matching rather than exposing an open people list. Case differences are ignored and spaces removed automatically. These are concrete implementation features, not a claim of overall GDPR certification or legal compliance.
+
+In the same conversation, Justin explicitly confirmed that public publication of anonymized footage is approved. The supplied local MP4 was reviewed, cropped, edited at 1.6x speed and stripped of audio/metadata. The final public video excludes brand/location headers, browser chrome/tenant addresses, the burned-in caption, laptop keyboard and later typed input. Header regions are strongly blurred before cropping. The public video is about 6.5 seconds at 500x300; the German-language poster is a separate reviewed crop at source time 12 seconds. The original recording and private review frames are not included in Git or the website.
 
 ## Board Magic / Ludo Club
 
@@ -34,7 +38,7 @@ Branch development and Cloudflare previews are grounded in Justin's prior user m
 
 ## Project visuals
 
-Board Magic uses three unchanged PNG Golden test captures from the shared repository at commit `4700ed6ca0de3ebd17aa4cb65f45b6909a0101e4`: Home, active match and Collection. Local image Git blob hashes were compared with connector `fetch_file` results and match. Captions identify real Flutter test views, fixture data and development status. These are joint-project runtime surfaces, not proof that Justin alone authored each image or widget. Provenance is in `ASSET-SOURCES.md`. Other project graphics remain schematic and do not expose company data or actual QR identifiers.
+Board Magic uses three unchanged PNG Golden test captures from the shared repository at commit `4700ed6ca0de3ebd17aa4cb65f45b6909a0101e4`: Home, active match and Collection. Local image Git blob hashes were compared with connector `fetch_file` results and match. Captions identify real Flutter test views, fixture data and development status. These are joint-project runtime surfaces, not proof that Justin alone authored each image or widget. Pforten-App uses approved anonymized original footage and a still. Provenance is in `ASSET-SOURCES.md`. Other project graphics remain schematic and do not expose company data or actual QR identifiers.
 
 ## Remaining fields
 
@@ -46,6 +50,12 @@ The GitHub light section also contains a visual-only Lebenslauf button at Justin
 
 Further personal biography, certificates, email, LinkedIn, CV and genuine Power BI/Power Pages project examples remain open. No employers, qualifications, proficiency levels or performance statistics are invented.
 
-## Pforten-App workflow graphic
+## Pforten-App media
 
-The Pforten-App case-study graphic is a schematic of check-in/out in Power Apps, SharePoint records and monthly Power Automate archival. It is explicitly identified as schematic, not an operational screenshot.
+The former schematic hero graphic is replaced by the approved anonymized MP4 with standard playback controls, no autoplay and no preloading. The project card uses the reviewed still. Adjacent text explains the visible language changes and blank pedestrian/vehicle input forms. The footage is an earlier demonstration of the UI, not a recording of the productive iPad installation or proof of the search behavior; current usage/search details are supplied by Justin separately.
+
+## ShipFlow
+
+Quelle: Nutzerangaben vom 08.12.2026, lokales Repository „Agile Softwareentwicklung in der Praxis“ (insbesondere `web/README.md`, `docs/agil/teamvereinbarung.md` und `kurs/06_Sprint_3/tagebuch.md`) sowie die Chats „Vergleiche Jira Sprint 3 mit Deployment“ und „ShipFlow-App für Mobilgeräte gestalten“. Sechsköpfiges Studienprojekt. Justin beschreibt seinen Schwerpunkt auf Figma, Produktgestaltung und Web-Umsetzung; die Zusammenarbeit und Aufgabenorganisation erfolgen im Team über Jira. Der ursprüngliche Kursliefergegenstand ist ein Figma-Prototyp; die Web-App ist ein darauf aufbauender Entwicklungsstand. Die öffentliche Startansicht wurde am 08.12.2026 von https://shipflow-werft.pages.dev/ aufgenommen. Beispielwerte und tatsächliche Spielrunden sind zu unterscheiden. Projekt weiterhin in Entwicklung. Kein direkter Jira-Zugriff in dieser Portfolio-Sitzung; Jira-Kontext stammt aus Nutzerangaben, Repository und früheren Chats.
+
+Nutzerpräzisierung vom 08.12.2026: Justin leitete und koordinierte die Gruppe, trieb Konzept und Umsetzung überwiegend selbst voran, entwickelte Figma-Entwürfe mit MCP und KI-Unterstützung iterativ, ließ den ersten Entwurf in JavaScript überführen und holte für die weitere Umsetzung Anforderungen aus dem Team ein. Er verantwortete auch die Multiplayer-Sitzungen und das Cloudflare-Deployment.

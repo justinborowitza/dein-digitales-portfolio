@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" role="img" aria-labelledby="title">
+  <title id="title">JB-Monogramm in Schwarz auf Weiß</title>
+  <rect width="180" height="160" fill="#fff"/>
+  <g transform="translate(28 28)" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 16H78C96 16 108 26 108 39C108 51 98 57 80 57H73M73 57H82C101 57 114 65 114 77C114 89 102 92 82 92H66"/>
+    <path d="M58 34V65C58 82 49 92 32 92C17 92 10 83 10 69"/>
+  </g>
+</svg>

@@ -2,9 +2,18 @@
 
 Das JB-Monogramm ist eine eigens für Justins Portfolio gezeichnete SVG-Datei in `dist/assets/jb-monogram.svg`. Das Favicon verwendet dieselbe Form.
 
-Die Grafiken der Praxisprojekte sind schematische HTML/CSS- oder SVG-Illustrationen. Board Magic zeigt zusätzlich echte Flutter-Testansichten aus dem gemeinsamen Repository; Quelle und Testkontext stehen unten.
+Die Grafiken zu Dokumenten-PoC, QR-Code-Prototyp und Reporting sind schematische HTML/CSS- oder SVG-Illustrationen. Board Magic zeigt echte Flutter-Testansichten aus dem gemeinsamen Repository; die Pforten-App verwendet freigegebene anonymisierte Originalaufnahmen. Quellen und Kontexte stehen unten.
 
-Die Pforten-App-Karte verwendet eine eigens gezeichnete HTML/CSS-Skizze einer Eingabemaske mit Sprachwahl sowie SharePoint und Archivierung. Sie ist ausdrücklich als schematische Ansicht gekennzeichnet. Feldanordnung und Layout bilden keine interne Originaloberfläche ab.
+Die frühere schematische Pforten-App-Karte ist durch ein anonymisiertes Standbild ersetzt. Die Projektseite enthält einen bearbeiteten Videoausschnitt.
+
+## Pforten-App video and poster — 2026-10-26
+
+- Source: a local MP4 supplied by Justin, who explicitly confirmed approval for public use of anonymized footage in this conversation. The original is not copied into the repository.
+- Outputs: `dist/assets/projects/pforten-app/pforten-app-demo.mp4` and `pforten-app-poster.webp`.
+- Reproducible edit: `tools/prepare-pforten-video.py`, using local FFmpeg. Two reviewed source segments (5.2–10.8s and 15.0–19.8s), 1.6x speed, about 6.5 seconds total, 500x300 H.264/yuv420p with faststart. No audio or source metadata.
+- Brand/header regions are strongly blurred before being excluded by the final crops. Browser chrome, tenant/location references, the burned-in caption and keyboard are outside the final image. Later typed form values are excluded by the chosen time ranges. Only empty input forms appear in the public excerpt.
+- Poster: separate reviewed German-language still at source time 12s, cropped to the action buttons and language selection. No source branding/caption/browser chrome is included.
+- Captions identify the anonymized, shortened footage and 1.6x playback. The silent video's visible actions are also described in HTML. It does not show the productive iPad installation or prove search/privacy behavior.
 # Interactive cube
 
 The hero uses an original RoundedBoxGeometry scene rendered with Three.js r180 (MIT), vendored locally with its LICENSE. Sources: https://github.com/mrdoob/three.js/tree/r180 and its examples/jsm/geometries/RoundedBoxGeometry.js. The addon import points to the local module.
@@ -40,3 +49,7 @@ Captions label them as test views with example data. The PNGs are displayed resp
 ## GitHub button
 
 White Invertocat SVG from the official [GitHub Brand Toolkit](https://brand.github.com/foundations/logo), downloaded from `https://brand.github.com/GitHub_Logos.zip`, file `GitHub Logos/SVG/GitHub_Invertocat_White.svg`. Saved unchanged as `dist/assets/github-mark-white.svg`, used to link to Justin's GitHub profile.
+
+## Pforten-App iPad illustration – 2026-12-08
+
+`dist/assets/projects/pforten-app/ipad-illustration.webp` is an AI-generated reconstruction based on frames of the approved anonymized demonstration video. It depicts the green Ankunft tile, yellow Ausfahrt tile and seven language flags on a generic tablet; it is labeled as a reconstruction, not an original screenshot. Generated with the built-in image generation tool from the video contact sheet.
