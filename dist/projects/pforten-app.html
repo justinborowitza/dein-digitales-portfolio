@@ -13,6 +13,8 @@
 <link rel='stylesheet' href='../site.css'>
 <link rel='stylesheet' href='../case.css'>
 <link rel='stylesheet' href='../contact.css'>
+<link rel='stylesheet' href='../gate-demo.css'>
+<script src='../gate-demo.js' defer></script>
 <script src='../portfolio.js' defer>
 </script>
 </head>
@@ -53,17 +55,18 @@
 <strong>Produktiv im Einsatz · iPad an der Pforte</strong>
 </div>
 </div>
-<figure class='shipflow-case-image'><img src='../assets/projects/pforten-app/ipad-illustration.webp' alt='Nachgestellte iPad-Ansicht mit den Kacheln Ankunft und Ausfahrt und sieben Sprachflaggen' width='1672' height='941'><figcaption class='case-caption'>KI-generierte Nachstellung des Startbildschirms nach der anonymisierten Originalaufnahme. Die Darstellung ist nicht interaktiv und kann vom Original abweichen.</figcaption></figure>
-<div class='case-demo'>
-<figure class='case-demo-media'>
-<video controls playsinline preload='none' poster='../assets/projects/pforten-app/pforten-app-poster.webp' width='500' height='300' aria-label='Anonymisierter Einblick in die Pforten-App' aria-describedby='demo-description'>
-<source src='../assets/projects/pforten-app/pforten-app-demo.mp4' type='video/mp4'>
-Ihr Browser unterstützt das Video nicht. <a href='../assets/projects/pforten-app/pforten-app-demo.mp4'>Video öffnen</a>.
-</video>
-<figcaption id='demo-description'>Gekürzte Originalaufnahme · anonymisiert · 1,6× Tempo · ohne Ton. Zu sehen sind Sprachwechsel und leere Anmeldeformulare für Fußgänger und Fahrzeuge.</figcaption>
-</figure>
-<div class='case-demo-context'><p class='eyebrow'>Einblick in die Anwendung</p><h2>Direkt an<br>der Pforte.</h2><p>Ein iPad, sieben Sprachen und ein klarer Ablauf für Anmeldung und Abmeldung.</p><p class='case-demo-note'>Firmenkennzeichen, Browserdaten und die Texteinblendung der Aufnahme sind entfernt. Personenbezogene Eingaben werden nicht gezeigt.</p></div>
-</div>
+<div class='gate-demo-intro'><p class='eyebrow'>Interaktive Nachstellung</p><h2>Ein Besuch an der Pforte.</h2><p>Probiere den Ablauf mit frei erfundenen Angaben aus: zuerst anmelden, dann mit demselben Namen und Unternehmen wieder abmelden.</p></div>
+<div class='gate-tablet' id='gate-demo' aria-label='Interaktive Nachstellung der Pforten-App'>
+<div class='gate-camera' aria-hidden='true'></div><div class='gate-screen'>
+<div class='gate-view gate-home' data-view='home'><div class='gate-choices'>
+<button type='button' class='gate-choice arrival' data-open='arrival'><svg aria-hidden='true' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round'><circle cx='27' cy='18' r='10'/><path d='M9 49c0-11 8-18 18-18s17 7 17 18M50 34v18M41 43h18'/></svg><strong>Ankunft</strong></button>
+<button type='button' class='gate-choice departure' data-open='departure'><svg aria-hidden='true' viewBox='0 0 64 64' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linejoin='round'><path d='M10 40l4-12h25l5 12v12H9V40zM14 28l4-8h17l4 8M18 45h1M34 45h1M29 20l4-8h17l5 9v17H44'/></svg><strong>Ausfahrt</strong></button></div>
+<div class='gate-flags' aria-label='In der echten App stehen sieben Sprachen zur Verfügung'><span>🇩🇪</span><span>🇺🇸</span><span>🇫🇷</span><span>🇮🇹</span><span>🇵🇱</span><span>🇷🇺</span><span>🇷🇴</span></div></div>
+<div class='gate-view gate-form-view' data-view='arrival' hidden><button class='gate-back' type='button' data-back>← Zurück</button><h3>Ankunft</h3><div class='gate-tabs' aria-label='Art des Besuchs'><button type='button' class='selected' data-type='pedestrian' aria-pressed='true'>Fußgänger</button><button type='button' data-type='vehicle' aria-pressed='false'>Fahrzeug</button></div><form id='gate-arrival'><label>Firma <input name='company' required autocomplete='off' placeholder='z. B. Musterfirma'></label><label>Name <input name='name' required autocomplete='off' placeholder='z. B. Alex Beispiel'></label><label>Handy-Nr. <input name='phone' type='tel' autocomplete='off' placeholder='Optional'></label><label class='gate-vehicle' hidden>Kennzeichen <input name='plate' autocomplete='off' placeholder='Optional'></label><button class='gate-submit' type='submit'>Angaben bestätigen</button></form></div>
+<div class='gate-view gate-form-view' data-view='departure' hidden><button class='gate-back' type='button' data-back>← Zurück</button><h3>Abmeldung</h3><p class='gate-hint'>Gib denselben Namen und dasselbe Unternehmen wie bei der Anmeldung ein.</p><form id='gate-departure'><label>Name <input name='name' required autocomplete='off' placeholder='Name'></label><label>Firma <input name='company' required autocomplete='off' placeholder='Unternehmen'></label><button class='gate-submit' type='submit'>Besuch suchen</button></form></div>
+<div class='gate-view gate-result' data-view='result' hidden><div class='gate-result-icon' aria-hidden='true'>✓</div><h3 id='gate-result-title'></h3><p id='gate-result-text'></p><button class='gate-submit' type='button' data-back>Zurück zum Start</button></div>
+<div class='gate-message' role='status' aria-live='polite'></div>
+</div></div><p class='case-caption gate-demo-caption'>Vereinfachte, interaktive Nachstellung in deutscher Sprache. Die Flaggen zeigen die sieben Sprachen der Original-App; sie schalten die Demo nicht um. Eingaben bleiben nur während dieser Sitzung im Browser und werden nicht übertragen oder dauerhaft gespeichert. Bitte verwende Fantasiedaten.</p><noscript><p class='case-caption'>Für die interaktive Nachstellung wird JavaScript benötigt.</p></noscript>
 </section>
 <article class='case-body wrap'>
 <div class='case-story'>
@@ -71,7 +74,7 @@ Ihr Browser unterstützt das Video nicht. <a href='../assets/projects/pforten-ap
 <section class='story-section'><h2>Mein Beitrag</h2><div><p>Ich habe die Anwendung eigenständig von Anfang bis Ende umgesetzt. Dazu gehörten das Erarbeiten der Anforderungen, die Gestaltung und Entwicklung der mehrsprachigen Oberfläche in Power Apps, der Aufbau der SharePoint-Datenhaltung sowie Tests und Einführung.</p><p>Auch die automatische Archivierung mit Power Automate habe ich eingerichtet. So umfasst meine Arbeit sowohl die Bedienung am iPad als auch die Verarbeitung und Organisation der Einträge im Hintergrund.</p></div></section>
 <section class='story-section'><h2>Anmelden und abmelden</h2><div><p>Bei der Ankunft geben Dienstleister ihre Angaben direkt am iPad ein. Beim Verlassen des Geländes suchen sie ihren aktiven Besuch und melden sich wieder ab. Die Daten werden zentral in einer SharePoint-Liste gespeichert.</p><p>Die Suche berücksichtigt nur bereits angemeldete Personen ohne Abmeldung; eine offene Liste aller Personen wird nicht angezeigt. Groß- und Kleinschreibung werden ignoriert und Leerzeichen automatisch entfernt, damit passende Einträge bei unterschiedlichen Schreibweisen auffindbar bleiben.</p></div></section>
 <section class='story-section'><h2>Automatische Archivierung</h2><div><p>Ein zeitgesteuerter Power-Automate-Flow läuft einmal im Monat zur festgelegten Zeit. Er filtert die Einträge anhand ihres Datums, überträgt Datensätze, die älter als ein Monat sind, in eine SharePoint-Archivliste und entfernt sie anschließend aus der aktiven Liste.</p><p>So bleiben ältere Einträge im Archiv und die Liste für den laufenden Betrieb übersichtlich.</p></div></section>
-<section class='story-section'><h2>Ergebnis &amp; Projektstand</h2><div><p>Aus dem papierbasierten An- und Abmeldeprozess ist eine digitale Lösung geworden: Dienstleister bedienen die App direkt an der Pforte, während Speicherung und regelmäßige Archivierung im Hintergrund ineinandergreifen.</p><p>Der Videoausschnitt zeigt eine gekürzte und anonymisierte Originalaufnahme. Firmenkennzeichen, Browserdaten und personenbezogene Eingaben werden nicht veröffentlicht.</p></div></section>
+<section class='story-section'><h2>Ergebnis &amp; Projektstand</h2><div><p>Aus dem papierbasierten An- und Abmeldeprozess ist eine digitale Lösung geworden: Dienstleister bedienen die App direkt an der Pforte, während Speicherung und regelmäßige Archivierung im Hintergrund ineinandergreifen.</p><p>Die interaktive Darstellung ist eine vereinfachte Nachstellung und verwendet keine echten Besucherdaten.</p></div></section>
 </div>
 <nav class='case-next' aria-label='Weitere Projekte'>
 <a href='../index.html#projekte'>← Alle Projekte</a>
