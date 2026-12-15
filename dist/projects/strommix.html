@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../favicon.svg"><title>Die Stunde, die zweimal zählt · Justin Borowitza</title>
+<meta name="description" content="Wie sich 91.080 Messpositionen aus SMARD mit Databricks und PySpark prüfen lassen. Eine Fallstudie zur doppelten Stunde.">
+<style>@font-face{font-family:Geist;src:url(../assets/fonts/553cbc164d76.woff2)}@font-face{font-family:Mono;src:url(../assets/fonts/5039f5021e81.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#08070b;color:#f4f1f8;font:17px/1.6 Geist,Arial,sans-serif;--hi:#66e8ff;--dim:#b5adbf;--line:#39343f}a,button{color:inherit;text-underline-offset:5px}a:hover,button:hover{color:var(--hi)}button{font:inherit;background:none;border:0;cursor:pointer;padding:7px 0}button[aria-pressed=true]{color:var(--hi);box-shadow:inset 0 -2px}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffdf71;outline-offset:3px}.wrap{width:min(88%,1210px);margin:auto}header,nav,.bar,footer,.switch,.stage{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}header,footer{padding:24px 0;font-size:14px;color:var(--dim)}header,.numbers,article,.end{border-bottom:1px solid var(--line)}header a{text-decoration:none}.brand{display:flex;align-items:center;gap:16px;color:white;font-size:16px}.intro,.split,.source,.stage-detail{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:start}.intro{padding:68px 0 42px;align-items:end}h1,h2,h3,p,figure,dl{margin:0}h1,h2,h3{font-weight:500;line-height:1.04;letter-spacing:-.05em}h1{font-size:clamp(54px,7vw,104px)}em{color:#c6a9ff;font-family:Georgia,serif;font-weight:400}h2{font-size:clamp(36px,4vw,63px);max-width:20ch;margin-bottom:26px}h3{font-size:26px;margin:12px 0}.intro p{font-size:clamp(17px,1.45vw,22px);max-width:36ch}p{color:#cec9d3;max-width:65ch}p+p,.dashboard{margin-top:16px}.tag,dt,figcaption,.meta,small,.legend,.readout,.source small{font:14px/1.6 Mono,monospace;color:var(--dim)}.tag{margin-bottom:20px}.tag,dt{color:#c6a9ff}.wave{display:block;width:100%;height:clamp(215px,22vw,320px);touch-action:pan-y}.chart{border-top:1px solid var(--line);padding-top:18px}.chart output{color:var(--hi);font:16px Mono,monospace}.chart input{width:100%;margin:0;accent-color:var(--hi);cursor:ew-resize}.chart figcaption{margin-top:8px}article,.end{padding:76px 0}.numbers{padding:32px 0;font-size:21px}.numbers strong{font-weight:500;color:#66e8ff}.switch,.tabs,.stage{display:flex;justify-content:flex-start;gap:20px;color:var(--dim)}.switch,.tabs{font-size:15px}.stage{gap:4%;border-block:1px solid var(--line);margin:32px 0}.stage button{padding:16px 0}.stage b{font-weight:500;font-size:21px}.stage span{display:none}.stage-detail{min-height:255px}.stage-detail a,.dashboard{display:inline-block;color:var(--hi);margin-top:16px}dd{margin:0 0 12px}.test{border-left:2px solid #b09ce2;padding-left:28px}.test .tag{display:none}.test strong{font-size:24px;font-weight:500}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--dim);font-weight:400}td:last-child,th:last-child{text-align:right}td b{color:var(--hi)}.clock p{font-size:15px;margin-top:16px}.source{grid-template-columns:32% 61%;margin-top:30px}.source small{display:block;margin-top:16px;overflow-wrap:anywhere}pre{margin:0;min-width:0;padding:16px 0;border-block:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}code{font:15px/1.7 Mono,monospace}code span{color:#c6a9ff}code b{color:var(--hi)}.grid{display:grid;grid-template-columns:38px repeat(24,1fr);gap:3px;margin:18px 0;font:12px Mono,monospace;text-align:center;align-items:center}.grid button{height:clamp(15px,2.4vw,32px);padding:0}.grid button[aria-current]{outline:2px solid white;outline-offset:1px}.legend i{display:inline-block;width:90px;height:10px}.grid+div{margin-bottom:12px}.heat{display:grid;grid-template-columns:30% 65%;gap:5%}.heat figure{min-width:0}footer{padding-bottom:60px}
+@media(max-width:850px){.intro,.split,.source,.stage-detail,.heat{grid-template-columns:100%;gap:26px}.intro{padding:38px 0}.wrap{width:90%}article,.end{padding:44px 0}header,nav,.bar,.stage,.switch{gap:14px}nav{font-size:13px}.stage b{font-size:15px}.stage{column-gap:13px}.grid{gap:2px;grid-template-columns:29px repeat(24,1fr);font-size:10px}td{font-size:14px}.chart output,.meta,figcaption,.readout{font-size:12px}.stage-detail{margin-bottom:26px}.numbers{font-size:17px}h1{font-size:clamp(49px,12vw,80px)}.chart b{font-size:15px}.source pre code{font-size:13px}.switch{font-size:14px}.stage button{padding:10px 0}.tabs{gap:14px}}
+em{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.055em}.chart input{appearance:none;display:block;background:transparent;height:22px}.chart input::-webkit-slider-runnable-track{height:1px;background:#645d72}.chart input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-6px;background:#66e8ff;border-radius:50%} .chart input::-moz-range-track{background:#645d72;height:1px} .chart input::-moz-range-thumb{background:#66e8ff;border:0} @media(min-width:1050px){h1{font-size:min(5.45vw,75px)}.intro{grid-template-columns:1.55fr 1fr;gap:4%}}@media(max-width:850px){.intro{padding:24px 0}.chart .bar{gap:4px}} </style>
+<body id="anfang">
+<div class="wrap">
+<header><a class="brand" href="../index.html#start"><img width="42" height="36" src="../assets/jb-monogram.svg" alt="">Justin Borowitza</a><nav><a href="../index.html#projekte">← Projekte</a><a href="#analyse">Strommix</a><a href="#system">Datenweg</a><a href="#code">Code</a><a href="strommix-betrieb.html">Betrieb ↗</a></nav></header>
+<main><div class="intro"><h1>Die Stunde,<br>die <em>zweimal</em> zählt.</h1><p>Als ich mir die Stromdaten vom 25. Oktober 2026 angeschaut habe, stand da zweimal 02 Uhr. Wie finde ich raus, ob ich da wirklich einen Wert doppelt geladen habe?</p></div>
+<figure class="chart"><div class="bar"><b>Wind an Land · 25. Oktober 2026</b><output id="read"></output></div><svg class="wave" id="wave" role="img" aria-label="Windstrom in 25 Stunden. Die beiden Messwerte um 02 Uhr sind hervorgehoben."></svg><input id="scrub" aria-label="Stunde auswählen" type="range" min="0" max="24" value="2"><figcaption>Berliner Ortszeit · Zieh den Regler über die 25 Stunden oder wähle einen Punkt auf der Kurve.</figcaption></figure></main>
+
+<article class="split" id="zeit"><div><div class="tag">01 &nbsp; Datenqualität</div><h2>Welche Zeile ist die richtige?</h2><p>Beide. In der Nacht wurde die Uhr von drei auf zwei zurückgestellt. In der CSV stehen zwei identische Zeitintervalle, doch die Windparks lieferten in der zweiten Stunde 2.172,57 MWh weniger.</p>
+<p>Hätte ich eine Zeile gelöscht, hätten mir allein beim Wind an Land rund 40 GWh gefehlt. Deshalb rechne ich die Uhrzeiten mit PySpark in UTC um und gleiche sie mit den Zeitstempeln von SMARD ab. So kann ich beide Stunden auseinanderhalten.</p></div>
+<div class="clock"><div class="tag">25. Oktober 2026 &nbsp; / &nbsp; Deutschland</div><div class="bar"><h3>Wind an Land</h3><div class="switch" id="compare" role="group" aria-label="CSV mit Silver vergleichen"><button>CSV</button><button>Mit UTC</button></div></div>
+<table><thead><tr><th id="local">Berlin</th><th id="zone">UTC</th><th>Erzeugung</th></tr></thead><tbody>
+<tr><td>02:00 MESZ</td><td><b>00:00</b></td><td>41.990,69 MWh</td></tr>
+<tr><td>02:00 MEZ</td><td><b>01:00</b></td><td>39.818,12 MWh</td></tr>
+</tbody></table>
+<p id="comparison" aria-live="polite"></p></div></article>
+<article class="heat" id="analyse"><div><div class="tag">Strommix Deutschland</div><h2>Wann liefert die Sonne am meisten?</h2><p>Im Juni lieferten Solaranlagen zwischen zwölf und eins im Schnitt 42.363,73 MWh. Im Januar waren es zur gleichen Zeit 10.985,93 MWh.</p><p>Wechsle zu Wind und vergleiche die Wintermonate.</p></div><figure><div class="bar"><b>Erzeugung je Stunde</b><div class="tabs"><button aria-pressed="true" id="solar">Solar</button><button aria-pressed="false" id="wind">Wind</button></div></div>
+<div class="grid" id="grid" role="group" aria-label="Mittlere Erzeugung je Tagesstunde und Monat. Mit den Pfeiltasten erkunden."></div>
+<div class="bar"><output class="readout" id="out"></output><div class="legend">0 <i id="scale"></i> <span id="max"></span></div></div>
+<figcaption>Monatsmittel nach Ortszeit · 1. Januar bis 10. Dezember 2026<br>Bundesnetzagentur | SMARD.de · eigene Berechnung</figcaption></figure></article><p class="numbers">An 344 vollständigen Tagen wurden <strong>436,02 TWh</strong> erfasst. Davon stammten <strong>59,18 %</strong> aus erneuerbaren Quellen. Der höchste Tagesanteil lag am 24. Oktober bei 88,15 %.</p><article id="system"><div class="tag">02 &nbsp; Architektur</div><h2>Vom Rohwert zum Bericht</h2>
+<p>Hier kannst du dir anschauen, was mit den Messwerten auf dem Weg zu Power BI passiert.</p>
+<div class="stage" role="group" aria-label="Stationen der Datenpipeline">
+<button><span>01 · Quelle</span><b>SMARD</b></button>
+<button><span>02 · Archiv</span><b>Bronze</b></button>
+<button><span>03 · PySpark</span><b>Silver</b></button>
+<button><span>04 · SQL</span><b>Gold</b></button>
+<button><span>05 · DAX</span><b>Power BI</b></button>
+</div>
+<div class="stage-detail" aria-live="polite">
+<div><h3 id="stageTitle"></h3><p id="stageText"></p><a id="stageLink" href="#code"></a></div>
+<dl><dt>Eingang</dt><dd id="input"></dd><dt>Prüfung</dt><dd id="check"></dd><dt>Ergebnis</dt><dd id="result"></dd></dl>
+</div>
+<div class="test dark"><div><div class="tag">Delta Lake &nbsp; / &nbsp; Silver</div><strong>0 Abweichungen</strong></div><p>In einer zweiten Databricks-Sitzung lief die Verarbeitung erneut aus dem Archiv. Der SQL-Vergleich beider Tabellenversionen mit <code>EXCEPT ALL</code> in beide Richtungen bestätigte alle 91.080 Messpositionen einschließlich ihrer Quellbezüge.</p></div>
+</article>
+<article class="split" id="merge"><div><div class="tag">03 &nbsp; Qualitätssicherung</div><h2>Was passiert bei einer Korrektur?</h2>
+<p>Im Test schrieb die Pipeline zunächst 264 Messpositionen für einen Tag. Beim zweiten Lauf blieben alle 264 unverändert. Eine gezielte Korrektur änderte genau einen Wert. Auch nach einer Wiederholung mit dem älteren Stand blieb die Korrektur erhalten.</p><p>Eine Dublette und eine gleichzeitige Lücke lassen die Zeilenzahl unverändert. Der Schlüsselvergleich erkannte den Fehler und blockierte die Freigabe. Auch der Verlust eines vorhandenen Messwerts stoppte den Lauf.</p><a class="dashboard" href="strommix-betrieb.html">Zum Monitoring der Pipeline ↗</a></div>
+<div class="clock"><div class="tag">Databricks &nbsp; / &nbsp; Delta Lake</div><h3>Aktualisierung mit MERGE</h3><table><thead><tr><th>Ergebnis</th><th>Messpositionen</th></tr></thead><tbody><tr><td>Neu</td><td>528</td></tr><tr><td>Geändert</td><td>190</td></tr><tr><td>Unverändert</td><td>7.994</td></tr><tr><td><b>Geprüft</b></td><td><b>8.712</b></td></tr></tbody></table><p>Dieser separate Lauf mit nachgeladenen SMARD-Daten zeigt, wie viele Werte sich im Aktualisierungsfenster geändert haben. Die Heatmap zeigt den festen CSV-Stand.</p></div></article>
+<article id="code"><div class="tag">04 &nbsp; Code aus dem Projekt</div><h2>Fünf Entscheidungen im Code</h2>
+<div class="switch" role="group" aria-label="Codebeispiel auswählen" id="languages"><button>Python</button><button>PySpark</button><button>SQL</button><button>MERGE</button><button>DAX</button></div>
+<div class="source" aria-live="polite"><div><h3 id="codeHeading"></h3><p id="explain"></p><small id="filename"></small></div>
+<pre class="dark"><code id="snippet"></code></pre></div>
+</article>
+
+</div>
+<div class="end"><div class="wrap split">
+<div><h3>Mein Beitrag</h3><p>Ich wollte mal den ganzen Weg von der CSV bis zur Auswertung in Power BI durchgehen. Besonders spannend fand ich die Frage, was passiert, wenn SMARD später einzelne Werte korrigiert. Beim Programmieren, Testen und Gestalten der Seite habe ich mit KI gearbeitet.</p></div>
+<div><h3>Was der Test belegt</h3><p>Der Test mit einer rund 1 MB großen CSV zeigt, wie sich Messungen nachvollziehbar und wiederholbar verarbeiten lassen. Die Laufzeit bei großen Datenmengen bleibt offen. Diese Seite zeigt einen festen Datenstand.</p></div>
+</div></div>
+<footer class="wrap"><div>Quelle · Bundesnetzagentur | <a href="https://www.smard.de/home/datennutzung">SMARD.de</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · eigene Berechnungen und Grafiken</div><a href="#anfang">Nach oben ↑</a><a href="../index.html#projekte">Alle Projekte</a><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></footer>
+<script>
+const data=[[31, 16.78, 23197.26], [31, 12.28, 23174.56], [31, 11.8, 23148.85], [31, 11.81, 23202.59], [31, 11.78, 23161.18], [31, 11.73, 23094.71], [31, 13.16, 23420.56], [31, 25.9, 23237.46], [31, 569.89, 23241.18], [31, 3224.41, 22609.36], [31, 6792.56, 22090.98], [31, 9765.49, 21267.1], [31, 10985.93, 20567.71], [31, 10095.15, 20211.54], [31, 7256.89, 19951.5], [31, 3313.87, 20184.41], [31, 501.71, 21359.8], [31, 58.59, 22716.22], [31, 42.85, 23537.31], [31, 23.45, 23975.56], [31, 16.09, 24024.34], [31, 13.34, 23711.39], [31, 12.89, 22840.19], [31, 12.92, 22698.85], [28, 11.15, 23062.82], [28, 10.61, 22625.43], [28, 10.63, 22315.81], [28, 10.56, 22099.43], [28, 10.56, 22081.43], [28, 10.49, 21988.1], [28, 14.29, 22477.96], [28, 325.03, 22345.6], [28, 2715.47, 21951.81], [28, 6936.7, 21041.3], [28, 11194.78, 19912.14], [28, 14339.95, 19126.28], [28, 15645.73, 18780.62], [28, 14960.89, 18860.9], [28, 12391.47, 19424.72], [28, 8116.53, 20369.54], [28, 3312.16, 21105.18], [28, 415.29, 22202.32], [28, 47.75, 23723.11], [28, 29.26, 24801.59], [28, 17.09, 25291.07], [28, 13.6, 25466.48], [28, 14.29, 24484.52], [28, 12.26, 24103.21], [31, 12.51, 18560.83], [31, 11.37, 18126.43], [30, 11.21, 17677.65], [31, 11.75, 17052.62], [31, 13.16, 16708.63], [31, 14.05, 16727.07], [31, 392.51, 17140.4], [31, 4285.67, 16431.51], [31, 12790.97, 15075.73], [31, 22056.45, 13294.31], [31, 28893.32, 12327.56], [31, 32655.27, 12203.84], [31, 33682.19, 12320.38], [31, 32118.72, 12572.78], [31, 28325.8, 12976.71], [31, 21800.75, 13378.16], [31, 12937.26, 13419.2], [31, 4516.11, 13194.05], [31, 787.48, 13940.33], [31, 134.47, 15475.45], [31, 37.37, 16990.24], [31, 20.26, 17930.2], [31, 16.76, 17971.78], [31, 13.82, 17979.77], [30, 13.65, 17447.47], [30, 11.7, 16999.89], [30, 11.08, 16539.74], [30, 10.89, 16134.18], [30, 11.34, 15777.79], [30, 19.61, 15563.49], [30, 631.42, 15487.63], [30, 5052.9, 14349.36], [30, 14214.69, 12474.54], [30, 24823.89, 10661.69], [30, 33337.25, 9724.94], [30, 38719.78, 8879.38], [30, 40990.76, 8183.08], [30, 40909.06, 7690.68], [30, 38898.13, 8009.79], [30, 34958.63, 8982.25], [30, 28942.65, 10887.0], [30, 20442.44, 13469.26], [30, 10091.34, 14479.07], [30, 2501.01, 14349.46], [30, 203.86, 15106.93], [30, 45.01, 16731.71], [30, 23.17, 17559.54], [30, 16.23, 17859.75], [31, 23.13, 11070.69], [31, 14.84, 11007.4], [31, 14.78, 10827.52], [31, 13.89, 10619.97], [31, 13.44, 10543.86], [31, 273.6, 10569.29], [31, 3003.47, 10429.98], [31, 10011.38, 9516.2], [31, 20270.74, 8249.56], [31, 30115.6, 7673.72], [31, 37076.6, 7595.92], [31, 40666.36, 7699.74], [31, 41869.61, 7943.14], [31, 41047.76, 8158.6], [31, 39160.72, 8544.7], [31, 35611.73, 9024.08], [31, 30253.66, 9492.55], [31, 22866.34, 9835.17], [31, 13511.73, 9735.76], [31, 5429.83, 9227.16], [31, 1113.05, 8961.52], [31, 116.38, 9365.81], [31, 48.52, 10095.43], [31, 21.35, 10554.74], [30, 35.49, 12284.96], [30, 27.31, 12663.3], [30, 25.54, 12787.9], [30, 26.27, 12665.76], [30, 31.58, 12475.63], [30, 660.63, 12625.13], [30, 4006.94, 12314.07], [30, 10707.8, 11101.4], [30, 19798.73, 9909.22], [30, 28292.22, 9377.33], [30, 35295.75, 9283.42], [30, 40072.9, 9336.53], [30, 42363.73, 9367.68], [30, 42603.23, 9443.02], [30, 41220.89, 9486.07], [30, 38035.25, 9750.29], [30, 32638.32, 10355.17], [30, 25243.29, 11097.65], [30, 16236.21, 11317.48], [30, 7732.26, 10817.95], [30, 2380.53, 10285.58], [30, 304.23, 10666.72], [30, 78.96, 11093.89], [30, 44.74, 11803.19], [31, 24.01, 14497.86], [31, 16.37, 14230.88], [31, 14.61, 13826.32], [31, 15.21, 13409.51], [31, 16.35, 13198.1], [31, 286.51, 13669.03], [31, 2913.34, 13575.98], [31, 9339.52, 12263.34], [31, 18914.88, 11106.77], [31, 28466.17, 11008.59], [31, 35693.37, 11120.92], [31, 40538.86, 11295.59], [31, 43033.79, 11531.29], [31, 43416.79, 11819.84], [31, 41810.44, 12329.47], [31, 38258.5, 13331.82], [31, 32888.15, 14626.71], [31, 25556.46, 16532.57], [31, 16383.27, 17509.92], [31, 7559.21, 16934.47], [31, 2103.47, 15197.95], [31, 246.73, 14548.82], [31, 91.94, 14170.26], [31, 36.31, 14438.34], [31, 22.73, 14411.94], [31, 15.92, 14379.91], [31, 14.81, 14195.54], [31, 14.94, 13871.54], [31, 18.32, 13654.97], [31, 30.82, 13749.62], [31, 968.14, 14228.9], [31, 5907.84, 13301.16], [31, 15179.59, 11352.96], [31, 25388.52, 9934.1], [31, 33497.01, 9707.35], [31, 38503.99, 10013.05], [31, 40884.99, 10129.42], [31, 40849.59, 10365.39], [31, 39217.62, 10941.1], [31, 35641.45, 11829.44], [31, 29768.96, 12649.52], [31, 21561.03, 13573.34], [31, 11771.1, 13447.72], [31, 3903.34, 12574.9], [31, 548.5, 12348.94], [31, 112.98, 13163.71], [31, 53.32, 14317.58], [31, 30.83, 15014.9], [30, 15.59, 17425.15], [30, 13.53, 17159.77], [30, 14.07, 16776.44], [30, 14.93, 16408.85], [30, 13.47, 16212.98], [30, 14.85, 16060.16], [30, 81.26, 16725.97], [30, 2094.67, 16878.21], [30, 9295.86, 15936.61], [30, 19325.69, 14647.57], [30, 28180.1, 13741.41], [30, 33941.41, 13656.28], [30, 36592.39, 13783.28], [30, 36438.73, 13973.63], [30, 34185.84, 14245.34], [30, 29920.4, 14932.19], [30, 23032.04, 16008.99], [30, 13632.46, 16585.78], [30, 4643.17, 16116.38], [30, 604.69, 15616.41], [30, 127.25, 15866.63], [30, 44.57, 16621.42], [30, 24.89, 16671.68], [30, 16.46, 16937.76], [31, 0.0, 20792.84], [31, 0.0, 20337.16], [32, 0.0, 20770.15], [31, 0.0, 19857.37], [31, 0.0, 19539.58], [31, 0.0, 19390.54], [31, 0.8, 19924.94], [31, 402.25, 19923.82], [31, 4184.06, 19518.66], [31, 11403.98, 18756.52], [31, 18838.34, 17841.27], [31, 24282.33, 17463.95], [31, 26638.25, 17552.91], [31, 25814.92, 17689.36], [31, 22483.51, 18014.62], [31, 17012.48, 18250.46], [31, 10023.75, 18366.18], [31, 3643.46, 18616.92], [31, 336.58, 19460.26], [31, 0.27, 20437.03], [31, 0.0, 21342.61], [31, 0.0, 21407.08], [31, 0.0, 20847.8], [31, 0.0, 20521.42], [30, 0.0, 18264.43], [30, 0.0, 17801.86], [30, 0.0, 17557.89], [30, 0.0, 17274.12], [30, 0.0, 17202.45], [30, 0.0, 17437.88], [30, 0.02, 18016.74], [30, 235.16, 18173.02], [30, 2823.11, 17778.8], [30, 7738.05, 17110.37], [30, 12418.97, 16333.88], [30, 15261.88, 16200.36], [30, 15445.46, 16474.24], [30, 13073.18, 17055.02], [30, 8737.8, 17521.49], [30, 3490.79, 18080.72], [30, 312.56, 19328.87], [30, 0.14, 20570.41], [30, 0.0, 21583.68], [30, 0.0, 21850.76], [30, 0.0, 21659.11], [30, 0.0, 20980.66], [30, 0.0, 19874.8], [30, 0.0, 19330.69], [10, 0.0, 13892.86], [10, 0.0, 14158.98], [10, 0.0, 14156.59], [10, 0.0, 14148.79], [10, 0.0, 14260.76], [10, 0.0, 14096.77], [10, 0.0, 14240.95], [10, 3.07, 14255.78], [10, 557.55, 14304.05], [10, 2581.86, 14049.86], [10, 5045.03, 14117.0], [10, 6906.43, 14021.43], [10, 7379.21, 13932.85], [10, 6196.64, 13831.19], [10, 3728.97, 13986.7], [10, 1100.38, 14598.86], [10, 27.21, 15639.56], [10, 0.0, 16504.9], [10, 0.0, 16596.34], [10, 0.0, 16532.8], [10, 0.0, 16704.0], [10, 0.0, 16584.43], [10, 0.0, 15937.94], [10, 0.0, 15863.17]], months='Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez'.split(' ');
+const $=id=>document.getElementById(id),grid=$('grid'),cells=[];
+let mode=1,idx=132;
+const fmt=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const hour=h=>String(h).padStart(2,'0');
+function title(i){let h=i%24;return months[Math.floor(i/24)]+' · '+hour(h)+'–'+hour(h+1)+' Uhr · '+fmt.format(data[i][mode])+' MWh'}
+function select(i,focus=false){
+ cells[idx].tabIndex=-1;cells[idx].removeAttribute('aria-current');
+ idx=i;cells[i].tabIndex=0;cells[i].setAttribute('aria-current','true');
+ $('out').textContent=title(i);if(focus)cells[i].focus({preventScroll:true})
+}
+function label(t){let span=document.createElement('span');span.textContent=t;grid.append(span)}
+label('');for(let h=0;h<24;h++)label(h%4===0?hour(h):'');
+data.forEach((v,i)=>{
+ if(i%24===0)label(months[i/24]);
+ const el=document.createElement('button');cells.push(el);grid.append(el);el.tabIndex=-1;
+ el.onclick=()=>select(i,true);el.onpointerenter=()=>select(i);
+ el.onkeydown=e=>{
+ let delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-24,ArrowDown:24}[e.key];
+ if(delta){e.preventDefault();let j=i+delta;if(cells[j])select(j,true)}
+ }
+});
+function render(n){
+ mode=n;
+ const colors=n===1?['#1b4041','#526143','#a07e32','#e79827','#F5B82E','#ffdb71','#fff6ae']:['#1b4041','#164a67','#1c639c','#3182CE','#62acf0','#97cafd','#d9eeff'];
+ const max=Math.ceil(Math.max(...data.map(x=>x[mode]))/5000)*5000;
+ $('scale').style.background='linear-gradient(to right,'+colors.join(',')+')';
+ $('max').textContent=max.toLocaleString('de-DE')+' MWh';
+ cells.forEach((el,i)=>{
+ const f=Math.min(6,data[i][mode]/max*6),k=Math.min(5,Math.floor(f));
+ el.style.background='color-mix(in srgb,'+colors[k]+' '+((1-f+k)*100)+'%,'+colors[k+1]+')';
+ el.title=title(i)+' · '+data[i][0]+' Stundenwerte';el.setAttribute('aria-label',el.title);
+ });
+ $('solar').setAttribute('aria-pressed',mode===1);$('wind').setAttribute('aria-pressed',mode===2);
+ select(idx)
+}
+$('solar').onclick=()=>render(1);$('wind').onclick=()=>render(2);render(1);
+const snippets=["def grenzen(von, bis):\n    # Berliner Kalendertage, Ende exklusiv\n    start, ende = [int(datetime.strptime(tag, \"%Y-%m-%d\").replace(\n        tzinfo=BERLIN).timestamp()) * 1000 for tag in (von, bis)]\n    if start >= ende:\n        raise ValueError(\"Leerer Zeitraum\")\n    return range(start, ende, STUNDE)", "stunden = spark.range(start_ms, stop_ms, 3600000).selectExpr(\"timestamp_millis(id) zeit_utc\")\nreihen = spark.createDataFrame([(n,) for n in AKTIV], \"energietraeger string\")\nerwartet = stunden.crossJoin(F.broadcast(reihen))\nluecken = erwartet.join(df, KEYS, \"left_anti\").limit(1).collect()\nif luecken:\n    raise ValueError(f\"Fehlender Schl\u00fcssel (ggf. Dublette statt Sollstunde): {luecken[0]}\")", "SELECT unix_millis(zeit_utc) AS utc_ms, datum, stunde, offset_min, erzeugung_mwh\nFROM workspace.smard_test.gold_stromerzeugung\nWHERE datum='2026-10-25' AND stunde=2 AND energietraeger='Wind Onshore'\nORDER BY zeit_utc;", "MERGE INTO {ziel} t USING {view} s\nON t.zeit_utc=s.zeit_utc AND t.energietraeger=s.energietraeger\nWHEN MATCHED AND s.abruf_utc > t.abruf_utc\n    AND NOT (s.erzeugung_mwh <=> t.erzeugung_mwh)\n    AND s.erzeugung_mwh IS NOT NULL THEN UPDATE SET *\nWHEN NOT MATCHED THEN INSERT *", "measure 'Erzeugung vollst\u00e4ndige Tage (MWh)' = CALCULATE(SUM('smard_stromerzeugung'[erzeugung_mwh]), 'smard_stromerzeugung'[tag_vollstaendig] = TRUE())"];
+const notes=[
+ ["Wie lang ist ein Tag?","Die Funktion rechnet beide lokalen Mitternachtszeiten in Unix-Millisekunden um. Der Abstand ergibt 23, 24 oder 25 Stunden. Das Ende bleibt exklusiv.","notebooks/04_smard_bronze.py"],
+ ["Fehlt eine Stunde?","Das Kreuzprodukt verbindet jede erwartete Stunde mit den elf aktiven Reihen. Ein Anti-Join findet fehlende Kombinationen, auch wenn eine Dublette die Zeilenzahl ausgleicht.","notebooks/quality_merge.py"],
+ ["Warum zweimal 02 Uhr?","Die Abfrage zeigt beide Stunden in Berlin mit ihrem jeweiligen UTC-Abstand. Sortiert wird nach der tatsächlichen Zeitfolge.","sql/abnahme.sql"],
+ ["Wann darf ein Wert wechseln?","Der SQL-Block aus dem Python-Code vergleicht Zeitstempel und Energieträger. Ein neuerer Abruf darf einen abweichenden Wert aktualisieren. Die Platzhalter stehen für Zieltabelle und geprüfte Sicht.","notebooks/quality_merge.py"],
+ ["Welche Tage zählen?","Die Kennzahl im Power-BI-Modell summiert nur Werte mit positivem Tagesstatus. Der 11. Dezember fällt beim festen CSV-Stand wegen fehlender Messungen heraus.","smard_stromerzeugung.tmdl"]
+];
+function toggles(selector,action){
+ const buttons=[...document.querySelectorAll(selector+" button")];
+ function activate(i){
+   buttons.forEach((b,j)=>b.setAttribute("aria-pressed",j===i));
+   action(i)
+ }
+ buttons.forEach((b,j)=>b.onclick=()=>activate(j));
+ return activate
+}
+const chooseCode=toggles("#languages",i=>{
+ const [heading,text,path]=notes[i];
+ $("codeHeading").textContent=heading;$("explain").textContent=text;$("filename").textContent=path;
+ const el=$("snippet");el.replaceChildren();
+ const re=/("[^"]*"|'[^']*'|#[^\n]*|\b(?:def|return|if|raise|for|in|SELECT|AS|FROM|WHERE|AND|ORDER BY|MERGE INTO|USING|ON|WHEN|MATCHED|THEN|UPDATE SET|NOT|INSERT|IS|NULL|measure|CALCULATE|SUM|TRUE)\b)/g;
+ for(const [j,token] of snippets[i].split(re).entries()){
+   if(j%2===0){el.append(token);continue}
+   const node=document.createElement(/^["'#]/.test(token)?"span":"b");
+   node.textContent=token;el.append(node)
+ }
+});
+chooseCode(1);
+const stages=[
+ ["Stundenwerte abrufen","Der tägliche Job startet um 08:30 Uhr Berliner Zeit. Er liest ab 30 Tagen vor dem letzten vorhandenen Tag erneut, damit auch nachgelieferte Werte ankommen.","CSV-Export und JSON-Wochenblöcke","Reihen, Zeitfenster und Struktur der Antworten","Quelldateien mit eindeutiger Herkunft",0],
+ ["Rohdaten archivieren","Ein erster Testlauf sicherte die CSV sowie 24 JSON-Dateien für den Zeitwechsel. Die archivierten Bytes reichen aus, um den Stand ohne erneuten SMARD-Abruf zu verarbeiten.","Originaldateien mit Quellpfad und Zeitraum","Dateianzahl und Prüfsumme SHA-256 pro Datei","Delta-Tabelle bronze_rohdaten mit Lauf-ID",0],
+ ["Messungen eindeutig zuordnen","Der Schlüssel aus UTC und Energieträger erhält beide Oktoberstunden. Ein Anti-Join erkennt fehlende Schlüssel. Vor dem Schreiben prüft die Pipeline, ob bestehende Werte verloren gingen.","Archivierter Abruf aus Bronze","Zeitfolge, Datentypen und elf Reihen pro Stunde","Delta-Tabelle silver_erzeugung mit MWh und Prüfstatus",1],
+ ["Vollständige Tage bestimmen","Der Tagesstatus unterscheidet einen gemessenen Nullwert von einer fehlenden Messung. Die SQL-Abnahme prüft zudem alle erwarteten Stunden im Zeitraum.","Stündliche Silver-Messungen","253, 264 oder 275 Positionen je Kalendertag","gold_stromerzeugung, gold_tage und gold_qualitaet",2],
+ ["Anteile berechnen","Nach dem separaten Import in Power BI summiert DAX die Erzeugung vollständiger Tage. Für den Gesamtanteil der Erneuerbaren zählen Pumpspeicher im Nenner mit.","Gold-Tabelle und zwei Dimensionen","Tagesstatus aus Gold und Kontrollrechnung in DAX","Erzeugung, Strommix, Zeitprofile und Datenqualität",4]
+];
+toggles(".stage",i=>{
+ const [heading,text,input,check,result,code]=stages[i];
+ $("stageTitle").textContent=heading;$("stageText").textContent=text;
+ $("input").textContent=input;$("check").textContent=check;$("result").textContent=result;
+ $("stageLink").textContent=document.querySelectorAll("#languages button")[code].textContent+" im Projekt ansehen ↓";
+ $("stageLink").onclick=()=>chooseCode(code);
+})(2);
+toggles("#compare",i=>{
+ $("zone").textContent=i?"UTC":"Bis";
+ $("local").textContent=i?"Berlin":"Von";
+ const values=i?[["02:00 MESZ","00:00"],["02:00 MEZ","01:00"]]:[["02:00","03:00"],["02:00","03:00"]];
+ document.querySelectorAll("#zeit tbody tr").forEach((row,n)=>{
+   row.cells[0].textContent=values[n][0];
+   row.querySelector("b").textContent=values[n][1]
+ });
+ $("comparison").textContent=i?"Silver · Die UTC-Zeiten liegen eine Stunde auseinander. Beide Messungen bleiben erhalten.":"CSV · Die beiden Ortszeitintervalle sehen identisch aus. Allein an der Uhrzeit lässt sich die Reihenfolge nicht erkennen.";
+})(1);
+const series=[43080.45, 43229.75, 41990.69, 39818.12, 38720.74, 38042.82, 37430.19, 38246.15, 39343.86, 39930.14, 39945.66, 36488.17, 35657.66, 35892.63, 35690.11, 36066.09, 39930.26, 43833.37, 46513.19, 47220.57, 47074.75, 46818.23, 45410.67, 41786.93, 41804.74],svg=$('wave'),slider=$('scrub');
+function draw(){
+ const w=svg.clientWidth,h=svg.clientHeight,n=+slider.value,x=i=>12+(w-24)*i/24,y=v=>40+(49000-v)/15000*(h-75),hourAt=i=>hour(i>2?i-1:i);
+ const line=series.map((v,i)=>x(i)+','+y(v)).join(' ');
+ let ink='<defs><pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M1 0V5" stroke="#a96cff" opacity=".4"/></pattern></defs>';
+ for(let k of [35000,40000,45000])ink+='<path d="M0 '+y(k)+'H'+w+'" stroke="#39343f"/><text x="'+(w<600 && k===45000?w*.38:0)+'" y="'+(y(k)-(w<600 && k===40000?-14:5))+'" fill="#b5adbf" font-size="11">'+k.toLocaleString('de-DE')+' MWh</text>';
+ ink+='<polygon points="12,'+(h-26)+' '+line+' '+(w-12)+','+(h-26)+'" fill="url(#lines)"/><polyline fill="none" stroke="#c6a9ff" stroke-width="2.5" points="'+line+'"/>';
+ series.forEach((v,i)=>{
+ let c=i===n?'#66e8ff':i===2||i===3?'#ffcd70':'#c6a9ff';
+ if(i===n||i===2||i===3)ink+='<path d="M'+x(i)+' 30V'+(h-26)+'" stroke="'+c+'" stroke-dasharray="3 4"/>';
+ ink+='<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===n?6:i===2||i===3?4.5:2)+'" fill="'+c+'"/>';
+ if([0,5,9,13,17,21,24].includes(i))ink+='<text x="'+x(i)+'" y="'+(h-6)+'" fill="#c6c1cc" text-anchor="middle" font-size="12">'+hourAt(i)+'</text>';
+ });
+ svg.innerHTML=ink+'<text x="'+Math.max(3,x(2)-24)+'" y="21" fill="#ffcd70" font-size="14">02 Uhr × 2</text>';
+ $('read').textContent=hourAt(n)+':00 '+(n<3?'MESZ':'MEZ')+' · '+fmt.format(series[n])+' MWh';
+ slider.setAttribute('aria-valuetext',$('read').textContent)
+}
+slider.oninput=draw;svg.onpointerdown=e=>{slider.value=Math.round((e.clientX-svg.getBoundingClientRect().left-12)*24/(svg.clientWidth-24));draw()};window.addEventListener('resize',draw);draw();
+
+</script>
+</body></html>

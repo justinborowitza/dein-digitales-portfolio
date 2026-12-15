@@ -44,3 +44,8 @@
 }
 
 .shipflow-preview{position:relative;overflow:hidden}.shipflow-preview img{width:100%;height:100%;object-fit:cover;object-position:center}
+
+.project-art.strom-preview{background:#08070b}
+.project-art.strom-preview::after{display:none}
+.project-art.strom-preview img{width:100%;height:100%;object-fit:contain}
+@media(max-width:600px){.project-featured .strom-preview{height:auto;aspect-ratio:600/275}}

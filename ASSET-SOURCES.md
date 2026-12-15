@@ -53,3 +53,7 @@ White Invertocat SVG from the official [GitHub Brand Toolkit](https://brand.gith
 ## Pforten-App iPad illustration – 2026-12-08
 
 `dist/assets/projects/pforten-app/ipad-illustration.webp` is an AI-generated reconstruction based on frames of the approved anonymized demonstration video. It depicts the green Ankunft tile, yellow Ausfahrt tile and seven language flags on a generic tablet; it is labeled as a reconstruction, not an original screenshot. Generated with the built-in image generation tool from the video contact sheet.
+
+## Strommix Deutschland
+
+Windkurve, Heatmap und Auswertung aus Daten der Bundesnetzagentur | [SMARD.de](https://www.smard.de/home/datennutzung), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Eigene Gruppierung und Visualisierung. Laufzeiten aus dem eigenen anonymisierten Databricks-Protokoll.

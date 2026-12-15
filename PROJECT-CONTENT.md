@@ -61,3 +61,7 @@ Quelle: Nutzerangaben vom 08.12.2026, lokales Repository „Agile Softwareentwic
 Nutzerpräzisierung vom 08.12.2026: Justin leitete und koordinierte die Gruppe, trieb Konzept und Umsetzung überwiegend selbst voran, entwickelte Figma-Entwürfe mit MCP und KI-Unterstützung iterativ, ließ den ersten Entwurf in JavaScript überführen und holte für die weitere Umsetzung Anforderungen aus dem Team ein. Er verantwortete auch die Multiplayer-Sitzungen und das Cloudflare-Deployment.
 
 Pforten-App, Nutzerpräzisierung: Die Abmeldung verlangt eine Übereinstimmung von Name und Firma mit demselben aktiven Besuch; erst dann wird die Bestätigung grün und freigegeben. Die Suche zeigt keine offene Besucherliste und normalisiert Groß-/Kleinschreibung und Leerzeichen. Der genaue Power-Fx-Ausdruck ist nicht belegt; Coalesce wurde vom Nutzer als mögliche Funktion erinnert, aber nicht verifiziert.
+
+## Strommix Deutschland
+
+Eigenes Lernprojekt mit KI-Unterstützung. Die Auswertung reicht bis zum 10.12.2026. Das Laufprotokoll vom 14.12.2026 zeigt zwei separate Databricks-Läufe. Der Messdatenvergleich und die Codeauszüge stammen aus dem Projekt stromdaten-analyse.
